@@ -3,6 +3,7 @@ import DateField from './DateField.jsx';
 
 export default function RoomsView({onBookRoom}) {
   const [date, setDate] = useState('2027-03-15');
+  const [minCapacityInput, setMinCapacityInput] = useState('');
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -32,6 +33,17 @@ export default function RoomsView({onBookRoom}) {
     };
   }, [date]);
 
+  const trimmedCapacity = minCapacityInput.trim();
+  const isCapacityEmpty = trimmedCapacity === '';
+  const isCapacityValid = isCapacityEmpty || (/^\d+$/.test(trimmedCapacity) && Number(trimmedCapacity) > 0);
+  const minCapacity = !isCapacityEmpty && isCapacityValid ? Number(trimmedCapacity) : null;
+  const capacityError = isCapacityValid
+    ? ''
+    : 'Số người dự họp phải là số nguyên dương (ví dụ: 8).';
+
+  const visibleRooms =
+    minCapacity === null ? rooms : rooms.filter((room) => Number(room.capacity) >= minCapacity);
+
   return (
     <section className="page-section">
       <h1 className="page-title">Phòng họp</h1>
@@ -44,15 +56,30 @@ export default function RoomsView({onBookRoom}) {
           className="date-pill"
           ariaLabel="Lọc theo ngày"
         />
+        <label className="capacity-filter">
+          <span>Số người:</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            className="capacity-filter-input"
+            value={minCapacityInput}
+            onChange={(event) => setMinCapacityInput(event.target.value)}
+            placeholder="Tất cả"
+            aria-label="Lọc theo số người"
+          />
+        </label>
       </div>
 
       {error && <p className="feedback error">{error}</p>}
+      {capacityError && <p className="feedback error">{capacityError}</p>}
 
       {loading ? (
         <p className="muted-text">Đang tải danh sách phòng...</p>
+      ) : visibleRooms.length === 0 ? (
+        <p className="muted-text">Không có phòng nào chứa được từ {minCapacity} người.</p>
       ) : (
         <div className="card-grid">
-          {rooms.map((room) => {
+          {visibleRooms.map((room) => {
             const slots = room.bookedSlots || [];
             return (
               <article key={room.id} className="card">

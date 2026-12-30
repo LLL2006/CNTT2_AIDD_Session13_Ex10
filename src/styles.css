@@ -91,6 +91,31 @@ body {
 
 .filter-bar {
   margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.capacity-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--surface);
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.capacity-filter-input {
+  width: 90px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  color: var(--text);
 }
 
 .date-field {
