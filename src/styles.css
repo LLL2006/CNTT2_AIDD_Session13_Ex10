@@ -118,6 +118,10 @@ body {
   color: var(--text);
 }
 
+.capacity-filter-input.is-invalid {
+  border-color: var(--primary);
+}
+
 .date-field {
   position: relative;
   display: inline-flex;
